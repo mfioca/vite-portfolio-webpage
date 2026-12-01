@@ -1,4 +1,5 @@
 import './chess_dashboard/Chess.css';
+import ChessSectionBoundary from './chess_dashboard/ChessSectionBoundary.jsx';
 import GameArchiveSection from './chess_dashboard/GameArchiveSection.jsx';
 import OpponentDataSection from './chess_dashboard/OpponentDataSection.jsx';
 import GameDataSection from './chess_dashboard/GameDataSection.jsx';
@@ -63,13 +64,19 @@ const ChessDashboard = () => {
               </TabList>
 
               <TabPanel>
-                <GameDataSection />
+                <ChessSectionBoundary sectionName="Game Data">
+                  <GameDataSection />
+                </ChessSectionBoundary>
               </TabPanel>
               <TabPanel>
-                <OpponentDataSection />
+                <ChessSectionBoundary sectionName="Opponent Data">
+                  <OpponentDataSection />
+                </ChessSectionBoundary>
               </TabPanel>
               <TabPanel>
-                <MoveDataSection />
+                <ChessSectionBoundary sectionName="Move Data">
+                  <MoveDataSection />
+                </ChessSectionBoundary>
               </TabPanel>
             </Tabs>
           </TabPanel>
@@ -83,20 +90,28 @@ const ChessDashboard = () => {
               </TabList>
 
               <TabPanel>
-                <TimedGameData />
+                <ChessSectionBoundary sectionName="Time Control Game Data">
+                  <TimedGameData />
+                </ChessSectionBoundary>
               </TabPanel>
               <TabPanel>
-                <TimedGameOpponentData />
+                <ChessSectionBoundary sectionName="Time Control Opponent Data">
+                  <TimedGameOpponentData />
+                </ChessSectionBoundary>
               </TabPanel>
               <TabPanel>
-                <TimedGameMoveData />
+                <ChessSectionBoundary sectionName="Time Control Move Data">
+                  <TimedGameMoveData />
+                </ChessSectionBoundary>
               </TabPanel>
             </Tabs>
           </TabPanel>
         </Tabs>
       </div>
       <DividerLine />
-      <GameArchiveSection />
+      <ChessSectionBoundary sectionName="Game Archive">
+        <GameArchiveSection />
+      </ChessSectionBoundary>
     </div>
   );
 };

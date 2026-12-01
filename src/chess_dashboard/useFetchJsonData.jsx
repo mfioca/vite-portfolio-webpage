@@ -12,7 +12,22 @@ const useFetchJsonData = (url) => {
         return res.json();
       })
       .then(json => {
+        if (!Array.isArray(json)) {
+          throw new Error("The spreadsheet returned an unexpected data format.");
+        }
+
+        const invalidRowIndex = json.findIndex(
+          row => row === null || typeof row !== 'object' || Array.isArray(row)
+        );
+
+        if (invalidRowIndex !== -1) {
+          throw new Error(
+            `The spreadsheet returned an invalid entry at data row ${invalidRowIndex + 1}.`
+          );
+        }
+
         setData(json);
+        setError(null);
         setLoading(false);
       })
       .catch(err => {
