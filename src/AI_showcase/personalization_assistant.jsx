@@ -126,7 +126,6 @@ const GPTAssistant = () => {
                                         </p>
                                     </>
                                 }
-                                link="https://chatgpt.com/g/g-6809abb94dd48191bb8a07c01000306b-modula-gpt-personalization-assistant"
                                 avatar={`${import.meta.env.BASE_URL}ai_avatars/modula.jpg`}
                             />
                         </TabPanel>
